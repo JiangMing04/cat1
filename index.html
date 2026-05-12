@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>小猫碎碎念</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #fef9f0;
+            color: #2c3e2f;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 导航栏 */
+        nav {
+            background: #3a7b5b;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .logo a {
+            color: white;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ffd966;
+            text-decoration: underline;
+        }
+        /* 首屏大图区 */
+        .hero {
+            background: linear-gradient(135deg, #e0f2e9 0%, #c8e6df 100%);
+            padding: 3rem 0;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 2rem;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            color: #2c5a3e;
+            margin-bottom: 1rem;
+            border-left: none;
+            padding-left: 0;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+        .hero-img {
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            margin-top: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin: 2rem 0 1.5rem;
+            color: #3a7b5b;
+        }
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+        .type-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            flex: 1;
+            min-width: 240px;
+            max-width: 280px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .type-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .card-img {
+            width: 100%;                /* 占满卡片宽度 */
+    		aspect-ratio: 1 / 1;        /* 强制宽高比 1:1，形成正方形 */
+    		object-fit: cover;          /* 图片内容裁剪填充，不变形 */
+    		background: #d9e3d6;        /* 背景色（备用） */
+    		display: block;
+			border-radius: 28px 28px 0 0;
+        }
+        .card-content {
+            padding: 1.2rem 1.5rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* 水平居中（flex子项水平居中） */
+    justify-content: center;  /* 垂直居中 */
+    text-align: center; 
+        }
+        .card-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #2c5a3e;
+        }
+        .card-content p {
+            margin-bottom: 1rem;
+            color: #4a5b4a;
+        }
+        .btn {
+            display: inline-block;
+            background: #ffb347;
+            color: #2c3e2f;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #ff9f1a;
+        }
+        /* 最新动态区 */
+        .news {
+            background: #fff7e8;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .news h3 {
+            font-size: 1.5rem;
+            border-left: 5px solid #ffb347;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .news ul {
+            margin-left: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .news li {
+            margin: 0.5rem 0;
+        }
+        .img-placeholder {
+            text-align: center;
+            margin: 0.5rem 0 0;
+            font-size: 0.75rem;
+            color: #8b9a6e;
+        }
+		.footer-images {
+    		display: flex;
+    		flex-wrap: wrap;
+    		justify-content: center;
+    		align-items: center;
+    		gap: 20px;
+    		margin: 20px 0;
+		}
+		.footer-images img {
+    		width: 200px;          /* 可根据需要调整，如 180px、220px */
+    		height: auto;          /* 保持原比例 */
+    		max-width: 100%;
+    		border-radius: 16px;   /* 可选圆角 */
+    		box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* 可选阴影 */
+    		object-fit: cover;     /* 确保缩放不变形 */
+		}
+/* 移动端适配：屏幕小于600px时单列显示 */
+		@media (max-width: 600px) {
+    		.footer-images {
+        	flex-direction: column;
+        	gap: 15px;
+    		}
+    	.footer-images img {
+        	width: 80%;
+        	max-width: 260px;
+    		}
+		}
+        footer {
+            background: #2e3b2c;
+            color: #ddd;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        footer a {
+            color: #ffd966;
+            text-decoration: none;
+        }
+        /* 响应式 */
+        @media (max-width: 768px) {
+            nav .container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .card-grid {
+                gap: 1rem;
+            }
+            .type-card {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="container">
+        <div class="logo"><a href="index.html">小猫碎碎念</a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="secure.html">安全型</a></li>
+            <li><a href="anxious.html">焦虑型</a></li>
+            <li><a href="avoidant.html">回避型</a></li>
+            <li><a href="fearful.html">恐惧型</a></li>
+            <li><a href="test-link.html">风格测试</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="container">
+        <h1>依恋类型只是地图<br>爱才是指南针</h1>
+        <p>不要为我的付出感到有压力 我自愿的</p>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="section-title">🌱 四种依恋类型</h2>
+    <div class="card-grid">
+        <!-- 安全型卡片 -->
+        <div class="type-card">
+            <img class="card-img" src="images/安全.jpg" alt="安全型" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22280%22%20height=%22180%22%20viewBox=%220%200%20280%20180%22%3E%3Crect%20width=%22280%22%20height=%22180%22%20fill=%22%23d9e3d6%22/%3E%3Ctext%20x=%22140%22%20y=%2290%22%20text-anchor=%22middle%22%20fill=%22%23667a5e%22%3E%F0%9F%8C%BF%20%E5%AE%89%E5%85%A8%E5%9E%8B%3C/text%3E%3C/svg%3E'">
+            <div class="card-content">
+                <h3>安全型</h3>
+                <p>低回避+低焦虑</p>
+                <a href="secure.html" class="btn">深入了解 →</a>
+            </div>
+        </div>
+        <!-- 焦虑型卡片 -->
+        <div class="type-card">
+            <img class="card-img" src="images/焦虑.jpg" alt="焦虑型" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22280%22%20height=%22180%22%20viewBox=%220%200%20280%20180%22%3E%3Crect%20width=%22280%22%20height=%22180%22%20fill=%22%23d9e3d6%22/%3E%3Ctext%20x=%22140%22%20y=%2290%22%20text-anchor=%22middle%22%20fill=%22%23667a5e%22%3E%F0%9F%8C%8A%20%E7%84%A6%E8%99%91%E5%9E%8B%3C/text%3E%3C/svg%3E'">
+            <div class="card-content">
+                <h3>焦虑型</h3>
+                <p>低回避+高焦虑</p>
+                <a href="anxious.html" class="btn">深入了解 →</a>
+            </div>
+        </div>
+        <!-- 回避型卡片 -->
+        <div class="type-card">
+            <img class="card-img" src="images/回避.jpg" alt="回避型" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22280%22%20height=%22180%22%20viewBox=%220%200%20280%20180%22%3E%3Crect%20width=%22280%22%20height=%22180%22%20fill=%22%23d9e3d6%22/%3E%3Ctext%20x=%22140%22%20y=%2290%22%20text-anchor=%22middle%22%20fill=%22%23667a5e%22%3E%F0%9F%8F%94%EF%B8%8F%20%E5%9B%9E%E9%81%BF%E5%9E%8B%3C/text%3E%3C/svg%3E'">
+            <div class="card-content">
+                <h3>回避型</h3>
+                <p>高回避+低焦虑</p>
+                <a href="avoidant.html" class="btn">深入了解 →</a>
+            </div>
+        </div>
+        <!-- 恐惧型卡片 -->
+        <div class="type-card">
+            <img class="card-img" src="images/恐惧.jpg" alt="恐惧型" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22280%22%20height=%22180%22%20viewBox=%220%200%20280%20180%22%3E%3Crect%20width=%22280%22%20height=%22180%22%20fill=%22%23d9e3d6%22/%3E%3Ctext%20x=%22140%22%20y=%2290%22%20text-anchor=%22middle%22%20fill=%22%23667a5e%22%3E%F0%9F%8C%AA%EF%B8%8F%20%E6%81%90%E6%80%96%E5%9E%8B%3C/text%3E%3C/svg%3E'">
+            <div class="card-content">
+                <h3>恐惧型</h3>
+                <p>高回避+高焦虑</p>
+                <a href="fearful.html" class="btn">深入了解 →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 最新动态区（可添加图片） -->
+    <div class="news">
+        <h3>码农悄悄话</h3>
+        <ul>
+            <li>你的过去和经历我不想帮你轻描淡写</li>
+            <li>发脾气也没关系，哭鼻子也没关系，怎么样都没关系</li>
+			<li>你怎么样我都喜欢你</li>
+        </ul>
+        <div class="footer-images">
+        <img src="images/1.png" alt="推荐书籍封面" onerror="this.style.display='none'">
+        <img src="images/2.png" alt="另一张配图" onerror="this.style.display='none'">
+    	</div>
+    	<div class="img-placeholder"></div>
+	</div>
+
+<footer>
+    <div class="container">
+        <p>爱掉眼泪也是你的可爱之处</p>
+        <p>我理解 我爱你</p>
+    </div>
+</footer>
+</body>
+</html>
